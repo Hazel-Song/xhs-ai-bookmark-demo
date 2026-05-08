@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  /* 小红书品牌红 */
+  --xhs-red: #FF2442;
+  --xhs-red-light: #FF6B81;
+
+  /* AI 功能专属色 - 小红书红色调 */
+  --ai-gradient-start: #FF2442;
+  --ai-gradient-end: #FF6B81;
+  --ai-bg-light: rgba(255, 36, 66, 0.06);
+  --ai-border: rgba(255, 36, 66, 0.15);
+
+  /* 中性色 */
+  --gray-900: #1A1A1A;
+  --gray-700: #4A4A4A;
+  --gray-500: #999999;
+  --gray-300: #D9D9D9;
+  --gray-100: #F5F5F5;
+
+  /* 阴影 */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-sheet: 0 -4px 24px rgba(0, 0, 0, 0.12);
+  --shadow-phone: 0 20px 60px rgba(0, 0, 0, 0.15), 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+@theme inline {
+  --color-xhs-red: var(--xhs-red);
+  --color-xhs-red-light: var(--xhs-red-light);
+  --color-ai-start: var(--ai-gradient-start);
+  --color-ai-end: var(--ai-gradient-end);
+  --color-gray-900: var(--gray-900);
+  --color-gray-700: var(--gray-700);
+  --color-gray-500: var(--gray-500);
+  --color-gray-300: var(--gray-300);
+  --color-gray-100: var(--gray-100);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f0f0f2;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  color: var(--gray-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 隐藏滚动条 */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 占位图样式 */
+.placeholder-image {
+  background: linear-gradient(135deg, #f5f0eb 0%, #e8e3de 50%, #f0ebe6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.placeholder-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(255, 36, 66, 0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 60%, rgba(255, 107, 129, 0.02) 0%, transparent 50%);
+}
+
+/* AI 渐变背景 */
+.ai-gradient {
+  background: linear-gradient(135deg, var(--ai-gradient-start) 0%, var(--ai-gradient-end) 100%);
+}
+
+/* 毛玻璃效果 */
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
